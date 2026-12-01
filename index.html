@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="An essay exploring the purpose of education through active learning, care, creativity, and independent thinking.">
+  <title>What Is Education For? | An Essay</title>
+  <style>
+    :root {
+      --ink: #202b35;
+      --muted: #65727d;
+      --paper: #fbfaf7;
+      --card: #ffffff;
+      --accent: #315b55;
+      --accent-light: #e8f0ec;
+      --line: #e5e7e3;
+      --warm: #c18b55;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.8;
+    }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 20px; padding: 18px max(6vw, 22px);
+      border-bottom: 1px solid var(--line); background: rgba(251,250,247,.94);
+    }
+    .brand {
+      color: var(--accent); font-family: Arial, sans-serif; font-weight: 700;
+      letter-spacing: .12em; font-size: .78rem; text-transform: uppercase;
+    }
+    nav { display: flex; gap: 22px; flex-wrap: wrap; }
+    nav a { color: var(--muted); text-decoration: none; font: 600 .82rem Arial, sans-serif; }
+    nav a:hover { color: var(--accent); }
+    .hero {
+      padding: 92px 22px 78px; text-align: center;
+      background: linear-gradient(135deg, #edf2ed 0%, #f8f2e9 100%);
+      border-bottom: 1px solid var(--line);
+    }
+    .eyebrow {
+      color: var(--accent); font: 700 .75rem Arial, sans-serif;
+      letter-spacing: .2em; text-transform: uppercase;
+    }
+    h1 {
+      max-width: 850px; margin: 18px auto 18px;
+      font-size: clamp(2.8rem, 7vw, 5.7rem); line-height: 1.04;
+      font-weight: 500; letter-spacing: -.045em;
+    }
+    .subtitle { max-width: 620px; margin: 0 auto; color: #53616b; font-size: 1.13rem; }
+    .hero-rule { width: 58px; height: 3px; background: var(--warm); margin: 32px auto 0; }
+    .layout {
+      width: min(1120px, calc(100% - 44px)); margin: 64px auto;
+      display: grid; grid-template-columns: 220px minmax(0, 720px); gap: 64px;
+      align-items: start;
+    }
+    aside { position: sticky; top: 28px; font-family: Arial, sans-serif; }
+    aside h2 {
+      margin: 0 0 16px; color: var(--accent); font-size: .72rem;
+      letter-spacing: .16em; text-transform: uppercase;
+    }
+    aside a {
+      display: block; padding: 8px 0; color: var(--muted);
+      text-decoration: none; font-size: .88rem; border-bottom: 1px solid var(--line);
+    }
+    aside a:hover { color: var(--accent); }
+    article { min-width: 0; }
+    .intro-card {
+      background: var(--card); border: 1px solid var(--line);
+      border-left: 4px solid var(--accent); padding: 25px 28px;
+      margin-bottom: 38px; box-shadow: 0 10px 30px rgba(30,45,40,.035);
+    }
+    .intro-card p { margin: 0; font-size: 1.12rem; }
+    section { scroll-margin-top: 28px; margin: 0 0 38px; }
+    section h2 {
+      display: flex; align-items: center; gap: 13px;
+      font-size: 1.65rem; font-weight: 500; line-height: 1.25; margin: 0 0 15px;
+    }
+    .number {
+      display: inline-grid; place-items: center; flex: 0 0 32px;
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--accent-light); color: var(--accent);
+      font: 700 .76rem Arial, sans-serif;
+    }
+    section p { margin: 0 0 17px; font-size: 1.075rem; color: #35414a; }
+    .pullquote {
+      margin: 38px 0; padding: 25px 30px; background: var(--accent);
+      color: #fff; font-size: 1.35rem; line-height: 1.5;
+      border-radius: 3px;
+    }
+    .pullquote span {
+      display: block; margin-top: 12px; color: #d6e4dc;
+      font: 700 .7rem Arial, sans-serif; letter-spacing: .13em; text-transform: uppercase;
+    }
+    .essay-image {
+      margin: 26px 0 34px; background: var(--card);
+      border: 1px solid var(--line); padding: 10px;
+      box-shadow: 0 8px 24px rgba(30,45,40,.05);
+    }
+    .essay-image img {
+      display: block; width: 100%; max-height: 360px;
+      object-fit: cover; border-radius: 2px;
+    }
+    .essay-image figcaption {
+      padding: 10px 4px 2px; color: var(--muted);
+      font: .76rem/1.5 Arial, sans-serif;
+    }
+    .essay-image a { color: var(--accent); }
+    .works-cited {
+      margin-top: 46px; padding: 30px; background: #fff;
+      border: 1px solid var(--line);
+    }
+    .works-cited h2 { margin-top: 0; }
+    .works-cited p {
+      padding-left: 2em; text-indent: -2em; margin: 0 0 18px;
+      overflow-wrap: anywhere;
+    }
+    .works-cited a { color: var(--accent); }
+    .closing {
+      margin-top: 46px; padding: 30px; text-align: center;
+      background: var(--accent-light); border: 1px solid #d9e5de;
+    }
+    .closing h2 { display: block; margin: 0 0 10px; font-size: 1.6rem; }
+    .closing p { margin: 0; }
+    footer {
+      padding: 26px 20px; text-align: center; border-top: 1px solid var(--line);
+      color: var(--muted); font: .78rem Arial, sans-serif;
+    }
+    .backtop { display: inline-block; margin-top: 10px; color: var(--accent); text-decoration: none; }
+    @media (max-width: 760px) {
+      .topbar { align-items: flex-start; flex-direction: column; }
+      nav { gap: 14px; }
+      .hero { padding: 68px 22px 60px; }
+      .layout { grid-template-columns: 1fr; gap: 30px; margin: 38px auto; }
+      aside { position: static; }
+      aside div { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+      section h2 { font-size: 1.42rem; }
+      section p { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body id="top">
+  <header class="topbar">
+    <div class="brand">Learning &amp; Growth</div>
+    <nav aria-label="Main navigation">
+      <a href="#essay">Read the essay</a>
+      <a href="#ideas">Main ideas</a>
+      <a href="#conclusion">Conclusion</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <div class="eyebrow">An essay on learning, creativity &amp; growth</div>
+      <h1 id="page-title">What Is Education For?</h1>
+      <p class="subtitle">Education should do more than prepare students for tests. It should help them understand the world, discover their strengths, and learn to think for themselves.</p>
+      <div class="hero-rule"></div>
+    </section>
+
+    <div class="layout" id="essay">
+      <aside>
+        <h2>In this essay</h2>
+        <div>
+          <a href="#beginning">The purpose of education</a>
+          <a href="#davidson">Active learning</a>
+          <a href="#experience">Learning in community</a>
+          <a href="#hooks">Teaching with care</a>
+          <a href="#robinson">Creativity</a>
+          <a href="#innovation">Education and change</a>
+          <a href="#balance">A balance of methods</a>
+          <a href="#conclusion">Final thoughts</a>
+        </div>
+      </aside>
+
+      <article>
+        <div class="intro-card">
+          <p>Education is supposed to prepare people for the future. But what does that really mean? This essay considers how active learning, supportive classrooms, creativity, and changing technology can help students become independent thinkers.</p>
+        </div>
+
+        <section id="beginning">
+          <h2><span class="number">01</span>The purpose of education</h2>
+          <p>Education is supposed to prepare people for the future. I believe it should do more than teaching students how to pass tests and earn good grades. Education should help people understand the world around them, develop their own ideas, and learn skills they can use throughout their lives. Sometimes students spend so much time memorizing information that they do not get enough opportunities to think for themselves. I believe education is most valuable when students are involved in their own learning instead of just sitting in a classroom waiting for information to be given to them. Every student learns differently and schools should recognize that learning is not the same for everybody. The ideas presented by Cathy Davidson, Bell Hooks, and Ken Robinson show why education should focus on helping students become active thinkers rather than simply teaching them to follow instructions.</p>
+        </section>
+
+        <section id="davidson">
+          <h2><span class="number">02</span>Active learning with Cathy Davidson</h2>
+          <p>In Cathy Davidson's discussion of "The New Education," she explains the difference between active and passive learning. Passive learning focuses on students listening to lectures, taking notes, and remembering information. Active learning gives students the opportunity to participate, communicate, ask questions, and work through problems. I personally learn better through active learning because I like hands-on activities and communicating with my classmates. When I can talk about a subject, share my thoughts, and hear how other people understand it, I have a better chance of remembering what I learned. Just sitting in a classroom listening to someone talk for a long time does not always help me understand the material. I need to be involved in what I am learning. Davidson's ideas connect with my experience because I believe students understand lessons better when they can actually participate instead of only receiving information.</p>
+        </section>
+
+        <figure class="essay-image">
+          <img src="https://cfcdn.thinkbuddy.com/cdn-cgi/image/width%3D1200/homeworkcorrect101/ai_tools/image/2025-06-23/b273014ce60a4739b61f5a3806fc459e.png" alt="Students working together on a classroom brainstorming activity" loading="lazy">
+          <figcaption>Students sharing ideas and learning together. Image: <a href="https://www.edu.com/blog/transforming-classroom-discussions-with-a-game-changing-protocol-for-k-6-educators" target="_blank" rel="noopener">EDU.com</a>.</figcaption>
+        </figure>
+
+        <section id="experience">
+          <h2><span class="number">03</span>Learning through community</h2>
+          <p>I grew up in Bainbridge, Georgia, a small city where many people know each other. I became used to learning through communication and interaction with others. Where I come from, people often learn by talking, sharing experiences, and helping one another understand things. That has influenced the way I learn today. I enjoy being able to communicate with people in my class because sometimes another student can explain something in a way that makes more sense to me than reading it in a textbook. I also believe classroom discussions help students become more comfortable expressing their opinions. This is why I agree with Davidson's support for active learning. Students should have the opportunity to be part of the learning process instead of feeling like their only job is to listen and take notes.</p>
+        </section>
+
+        <div class="pullquote">“Education is most valuable when students are involved in their own learning.”<span>A central idea of this essay</span></div>
+
+        <section id="hooks">
+          <h2><span class="number">04</span>Teaching with care and respect</h2>
+          <p>Another important perspective comes from Bell Hooks in "Teaching with Love." Hooks explains the importance of teachers caring about their students and creating a classroom where everyone feels valued. I agree with her because students are more likely to participate when they feel comfortable speaking and asking questions. A teacher should not make students feel embarrassed for getting an answer wrong or having a different opinion. Instead, teachers should encourage students to express themselves and learn from their mistakes. I believe a good classroom should be a place where students and teachers can communicate with each other. This connects to my own learning style because I enjoy being able to speak up, ask questions, and hear different opinions from my classmates. When teachers show compassion and respect, students can feel more confident about participating. Education should not feel like a one-sided relationship where the teacher does all the talking and students are expected to follow instructions without questioning anything.</p>
+        </section>
+
+        <figure class="essay-image">
+          <img src="https://images.squarespace-cdn.com/content/v1/667d815ab021e2360b5ba9be/0e04ffed-5428-4002-9bce-7a56a8f38fb7/How%2BData-Driven%2BInsights%2BCan%2BTransform%2BEducation%2Bin%2B2025" alt="A teacher offering individual support to a student working at a desk" loading="lazy">
+          <figcaption>A supportive teacher helps a student work through a lesson. Image: <a href="https://www.deesha.ai/news/data-driven-education-transforming-2025" target="_blank" rel="noopener">Deesha</a>.</figcaption>
+        </figure>
+
+        <section id="robinson">
+          <h2><span class="number">05</span>Making room for creativity</h2>
+          <p>Ken Robinson brings up another important issue in "Are Schools Killing Creativity?" He explains how traditional education can limit students by placing too much attention on certain subjects and ways of learning. I agree with his argument because not every student has the same strengths or interests. Some students understand information better through reading and writing. While others learn better through hands-on activities, creativity, and discussion. Schools should not expect every student to learn the exact same way. When education focuses too much on conformity, students may feel like they have to learn and think like everybody else. Instead, schools should give students opportunities to discover their strengths and develop their own ideas. Robinson's argument makes me think about how important it is for students to have the freedom to learn in ways that match their abilities. Creativity should be encouraged because students need to know that there is more than one way to solve a problem or understand a subject.</p>
+        </section>
+
+        <figure class="essay-image">
+          <img src="https://cdn.prod.website-files.com/61f7efd44d01cc87c88dc6f3/6860eb0e65d6dc67ee649eb0_Flux_Dev_OBJECT_A_child_drawing_a_new_invention_or_reimagining_0.jpg" alt="A student drawing an imaginative design on paper" loading="lazy">
+          <figcaption>Creative thinking gives students room to explore new ideas. Image: <a href="https://www.jetlearn.com/blog/10-critical-thinking-skills-for-kids-fun-activities-that-encourage-insight" target="_blank" rel="noopener">JetLearn</a>.</figcaption>
+        </figure>
+
+        <section id="innovation">
+          <h2><span class="number">06</span>Education in a changing world</h2>
+          <p>I also believe education needs innovation because society and technology continue to change. The world today is different from what it was years ago, and students need more than information they can find in a textbook. Technology has created new opportunities for communication, learning, and problem-solving. Students need to know how to think critically, work with others, and adjust to new situations. Davidson's support for active learning, hooks's emphasis on caring classroom environments, and Robinson's argument for creativity all connect to the need for education to improve. Schools should be willing to try new teaching methods instead of depending on the same traditional methods year after year. Education should prepare students for situations they may face outside the classroom, not just prepare them for the next exam.</p>
+        </section>
+
+        <section id="balance">
+          <h2><span class="number">07</span>Finding a balance</h2>
+          <p>At the same time, I understand that passive learning still has a place in education. Students sometimes need teachers to explain important information, introduce new subjects, and provide instructions before they can complete an activity. However, I do not believe passive learning should be the only way students are taught. Listening to a lecture can provide information, but participating in a discussion or working on something hands-on can help students understand that information more clearly. Both methods can work together, but students should have more opportunities to become involved in their education.</p>
+        </section>
+
+        <section id="conclusion" class="closing">
+          <h2>Final thoughts</h2>
+          <p>Overall, I believe education is meant to help people grow, think independently, and prepare for the future. It should not be measured only by grades, test scores, or how much information a student can memorize. My own experiences have shown me that I learn better when I can communicate with others, participate in activities, and get hands-on experience. Davidson, Hooks, and Robinson each explain different ways education can improve, but their ideas connect through the importance of making learning meaningful for students. Education should give everyone a chance to learn in ways that work for them. Most importantly, it should teach students how to think for themselves instead of simply telling them what to think.</p>
+        </section>
+
+        <section id="works-cited" class="works-cited">
+          <h2>Works Cited</h2>
+          <p>Davidson, Cathy N. <i>The New Education: How to Revolutionize the University to Prepare Students for a World in Flux</i>. Basic Books, 2017.</p>
+          <p>hooks, bell. “Heart to Heart: Teaching with Love.” <i>Teaching Community: A Pedagogy of Hope</i>, Routledge, 2003, pp. 127–37.</p>
+          <p>Robinson, Ken. “Do Schools Kill Creativity?” <i>TED</i>, Feb. 2006, <a href="https://www.ted.com/talks/sir_ken_robinson_do_schools_kill_creativity" target="_blank" rel="noopener">www.ted.com/talks/sir_ken_robinson_do_schools_kill_creativity</a>.</p>
+          <p><strong>Image credits</strong></p>
+          <p>“Collaborative Classroom Brainstorming.” <i>EDU.com</i>, <a href="https://www.edu.com/blog/transforming-classroom-discussions-with-a-game-changing-protocol-for-k-6-educators" target="_blank" rel="noopener">edu.com</a>.</p>
+          <p>“Classroom Support.” <i>Deesha</i>, <a href="https://www.deesha.ai/news/data-driven-education-transforming-2025" target="_blank" rel="noopener">deesha.ai</a>.</p>
+          <p>“Creative Classroom Drawing.” <i>JetLearn</i>, <a href="https://www.jetlearn.com/blog/10-critical-thinking-skills-for-kids-fun-activities-that-encourage-insight" target="_blank" rel="noopener">jetlearn.com</a>.</p>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div>What Is Education For? · An essay on the purpose of learning</div>
+    <a class="backtop" href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>
